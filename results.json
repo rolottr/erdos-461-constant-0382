@@ -1,0 +1,47 @@
+{
+  "problem": 461,
+  "certificates": [
+    {
+      "t": 500,
+      "file": "residues_t500.txt",
+      "f_a": 203,
+      "f_b": 203,
+      "sha256": "b2ca747e9b57b218dc74c54f03eac9d422541dccc51f2a96e1ad779ff16ffcf3"
+    },
+    {
+      "t": 1000,
+      "file": "residues_t1000.txt",
+      "f_a": 396,
+      "f_b": 396,
+      "sha256": "bbefdebddbc4283e71c878402a5421f35381232d7fa970fa2a56058bf78d3728"
+    },
+    {
+      "t": 2000,
+      "file": "residues_t2000.txt",
+      "f_a": 771,
+      "f_b": 771,
+      "sha256": "5775a025ad01231de13242fec1bec0957de35123b60c4c9fa3daa2471dcbfc07"
+    },
+    {
+      "t": 4000,
+      "file": "residues_t4000.txt",
+      "f_a": 1564,
+      "f_b": 1564,
+      "sha256": "701e52809ca4a01036fdf0b1317951d08e117107cfcecbe51db5ec2a3d884663"
+    },
+    {
+      "t": 8000,
+      "file": "residues_t8000.txt",
+      "f_a": 3102,
+      "f_b": 3102,
+      "sha256": "8576ffacbede8c692835ed569fc8863fa62900c0c5ac158cab9df1dd9fbeeec4"
+    },
+    {
+      "t": 16000,
+      "file": "residues_t16000.txt",
+      "f_a": 6113,
+      "f_b": 6113,
+      "sha256": "a5e2e8a102a007e6ad80389365c5efc4b3d40d741a3d1d7392c1b40f0a1ea08c"
+    }
+  ]
+}
