@@ -9,7 +9,9 @@ if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
 fi
 modules=(Tail461 Radical461 Patterns461 Band461)
 lake build "${modules[@]}"
-lake env leanchecker "${modules[@]}"
+for mod in "${modules[@]}"; do
+    lake env leanchecker "$mod"
+done
 python3 -c '
 import json, pathlib, re, subprocess, tempfile
 for pkg in json.loads(pathlib.Path("lake-manifest.json").read_text())["packages"]:
