@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use these certificates or Lean proofs."
+title: "Erdős Problem 461: CRT certificates and Lean reductions for smooth components"
+version: "0.2.0"
+authors:
+  - given-names: Nicolas Fernando
+    family-names: Martini
+    email: nmartini.dev@gmail.com
+repository-code: "https://github.com/rolottr/erdos-461-constant-0382"
+license:
+  - MIT
+  - Apache-2.0

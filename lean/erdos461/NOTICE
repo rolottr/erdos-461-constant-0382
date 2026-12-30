@@ -1,0 +1,13 @@
+Erdős Problem 461 — reductions for smooth components
+Copyright 2026 Nicolas Fernando Martini <nmartini.dev@gmail.com>
+
+This directory is distributed under the Apache License, Version 2.0.
+
+This product includes or restates material from formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures), Copyright the Formal Conjectures authors,
+licensed under the Apache License, Version 2.0.
+
+Tail461.lean retains the definitions of smoothComponent and f from
+FormalConjectures/ErdosProblems/461.lean at revision
+81b9ece3370fcb843744d41c74fa69ae8a125ac4. It imports Mathlib directly
+and develops separate results using these definitions.

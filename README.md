@@ -1,78 +1,131 @@
-# Erdős Problem #461 — explicit CRT smooth-component certificates improving uniform constant $c \le 0.3820625$
+# Erdős #461 · CRT certificates and Lean reductions
 
-> **Scope, up front.** This is a **partial computational result**. Erdős Problem
-> [#461](https://www.erdosproblems.com/461) (Erdős–Graham) is **open** and asks whether
-> $f(n, t) = \#\{s_t(m) : m \in [n + 1, n + t]\} \gg t$ uniformly in $n$ and $t$, where
-> $s_t(m)$ is the $t$-smooth part of $m$ (product of all prime powers $p^{v_p(m)}$ with
-> $p < t$). Nothing asymptotic is proved here. What is certified here is a family of six
-> explicit Chinese Remainder Theorem (CRT) residue certificates strictly improving every
-> benchmark of David Balsa's December 24, 2026 frontier (`c <= 0.408`, `f(n, 2000) = 816`)
-> and lowering the explicit uniform upper bound to **$c \le \text{<!-- const:BEST_F -->6113<!-- /const -->} / \text{<!-- const:BEST_T -->16000<!-- /const -->} = \text{<!-- const:BEST_RATIO -->0.382063<!-- /const -->}$**.
+**Erdős Problem [#461](https://www.erdosproblems.com/461) remains open.**
+Version 0.2.0 adds four Lean modules and six finite witnesses. The original
+CRT certificates still give the same constraint on any uniform constant,
+$c\le 6113/16000=0.3820625$. This finite bound leaves open whether a
+positive constant exists.
 
-## Main results
+**Author** · Nicolas Fernando Martini ([nmartini.dev@gmail.com](mailto:nmartini.dev@gmail.com))
+
+For each positive integer $m$, let $s_t(m)$ be the product of its prime
+factors **strictly below** $t$, counted with multiplicity. Write $f(n,t)$
+for the number of different products among $n+1,\ldots,n+t$. The question
+is whether some $c>0$ satisfies $f(n,t)\ge ct$ for all natural $n,t$.
+
+## What v0.2.0 adds
+
+The [Lean project](lean/erdos461/) proves three equivalent formulations
+of the question. Each still requires a uniform lower bound.
+
+* **Large labels** — A fixed positive proportion of the labels must
+  exceed $\varepsilon t$ for some fixed $\varepsilon>0$ in every window.
+* **Radicals** — Counting only the distinct sets of prime divisors must
+  still give a linear bound. For their number $R$ and any integer $D\ge1$,
+  the proof gives $R\le f\le D^2R+2\max(0,\lfloor t/D\rfloor-D)$.
+* **Residue patterns** — For arbitrary choices of $a(p)$ modulo each
+  prime $p<t$, the sets of primes dividing $a(p)+i$ must take linearly
+  many different values as $i$ runs from 1 to $t$.
+
+A fourth module gives a **conditional** estimate. Let $H$ consist of
+positions where $s_t(n+i)>t$. If they determine at most $C|H|$ different
+distances in $(t/3,t/2]$ for an integer $C\ge1$, then $t\le(6C+3)f(n,t)$.
+The hypothesis has to be checked for the window in question.
+
+The [Gate 0 packet](gate0/report.md) separately checks strict thresholds,
+radicals and divisor incidences. These examples use different residue
+assignments from the certificates below. Lean proves the reductions without
+using any computed values. No theorem here establishes or refutes the full
+conjecture, or certifies the numerical CRT results in Lean.
+
+## Original CRT certificates
+
+At lengths 500, 1000 and 2000, the original witnesses improve on the corresponding values in
+[David Balsa’s certificates](https://github.com/davidbp87-droid/erdos-461-constant-0408).
+Ratios in the table are rounded to six decimal places.
 
 | $t$ | Prior frontier (Dec 24, 2026) | Certified $f(n, t)$ | Ratio $f(n, t)/t$ | Certificate SHA-256 |
 |---:|---|---:|---:|---|
-| **500** | `212` (`0.424000`, Balsa) | **`<!-- const:F_T500 -->203<!-- /const -->`** | `<!-- const:R_T500 -->0.406000<!-- /const -->` | `<!-- const:SHA_T500 -->b2ca747e9b57b218dc74c54f03eac9d422541dccc51f2a96e1ad779ff16ffcf3<!-- /const -->` |
-| **1,000** | `420` (`0.420000`, Balsa) | **`<!-- const:F_T1000 -->396<!-- /const -->`** | `<!-- const:R_T1000 -->0.396000<!-- /const -->` | `<!-- const:SHA_T1000 -->bbefdebddbc4283e71c878402a5421f35381232d7fa970fa2a56058bf78d3728<!-- /const -->` |
-| **2,000** | `816` (`0.408000`, Balsa) | **`<!-- const:F_T2000 -->771<!-- /const -->`** | `<!-- const:R_T2000 -->0.385500<!-- /const -->` | `<!-- const:SHA_T2000 -->5775a025ad01231de13242fec1bec0957de35123b60c4c9fa3daa2471dcbfc07<!-- /const -->` |
-| **4,000** | — | **`<!-- const:F_T4000 -->1564<!-- /const -->`** | `<!-- const:R_T4000 -->0.391000<!-- /const -->` | `<!-- const:SHA_T4000 -->701e52809ca4a01036fdf0b1317951d08e117107cfcecbe51db5ec2a3d884663<!-- /const -->` |
-| **8,000** | — | **`<!-- const:F_T8000 -->3102<!-- /const -->`** | `<!-- const:R_T8000 -->0.387750<!-- /const -->` | `<!-- const:SHA_T8000 -->8576ffacbede8c692835ed569fc8863fa62900c0c5ac158cab9df1dd9fbeeec4<!-- /const -->` |
-| **16,000** | — | **`<!-- const:F_T16000 -->6113<!-- /const -->`** | **`<!-- const:R_T16000 -->0.382063<!-- /const -->`** | `<!-- const:SHA_T16000 -->a5e2e8a102a007e6ad80389365c5efc4b3d40d741a3d1d7392c1b40f0a1ea08c<!-- /const -->` |
+| **500** | `212` (`0.424000`, Balsa) | **<!-- const:F_T500 -->203<!-- /const -->** | <!-- const:R_T500 -->0.406000<!-- /const --> | <!-- const:SHA_T500 -->b2ca747e9b57b218dc74c54f03eac9d422541dccc51f2a96e1ad779ff16ffcf3<!-- /const --> |
+| **1,000** | `420` (`0.420000`, Balsa) | **<!-- const:F_T1000 -->396<!-- /const -->** | <!-- const:R_T1000 -->0.396000<!-- /const --> | <!-- const:SHA_T1000 -->bbefdebddbc4283e71c878402a5421f35381232d7fa970fa2a56058bf78d3728<!-- /const --> |
+| **2,000** | `816` (`0.408000`, Balsa) | **<!-- const:F_T2000 -->771<!-- /const -->** | <!-- const:R_T2000 -->0.385500<!-- /const --> | <!-- const:SHA_T2000 -->5775a025ad01231de13242fec1bec0957de35123b60c4c9fa3daa2471dcbfc07<!-- /const --> |
+| **4,000** | — | **<!-- const:F_T4000 -->1564<!-- /const -->** | <!-- const:R_T4000 -->0.391000<!-- /const --> | <!-- const:SHA_T4000 -->701e52809ca4a01036fdf0b1317951d08e117107cfcecbe51db5ec2a3d884663<!-- /const --> |
+| **8,000** | — | **<!-- const:F_T8000 -->3102<!-- /const -->** | <!-- const:R_T8000 -->0.387750<!-- /const --> | <!-- const:SHA_T8000 -->8576ffacbede8c692835ed569fc8863fa62900c0c5ac158cab9df1dd9fbeeec4<!-- /const --> |
+| **16,000** | — | **<!-- const:F_T16000 -->6113<!-- /const -->** | **<!-- const:R_T16000 -->0.382063<!-- /const -->** | <!-- const:SHA_T16000 -->a5e2e8a102a007e6ad80389365c5efc4b3d40d741a3d1d7392c1b40f0a1ea08c<!-- /const --> |
 
-* **Uniform upper bound:** any constant $c$ satisfying $f(n, t) \ge c \cdot t$ for all $n, t$
-  must satisfy **$c \le \text{<!-- const:BEST_F -->6113<!-- /const -->}/\text{<!-- const:BEST_T -->16000<!-- /const -->} = \text{<!-- const:BEST_RATIO -->0.382063<!-- /const -->}$**
-  (and already $c \le 771/2000 = 0.3855$ at $t = 2{,}000$, where the concrete positive CRT
-  integer $n_0$ is reconstructed and checked directly in Python!).
+For the last row, the exact ratio is **<!-- const:BEST_F -->6113<!-- /const -->/<!-- const:BEST_T -->16000<!-- /const -->**
+(approximately <!-- const:BEST_RATIO -->0.382063<!-- /const -->).
+The certificate at length 2000 gives $771/2000=0.3855$.
 
-## Exact CRT certificate structure & three-way verification
+### Why these certificates work
 
-Each certificate file `results/residues_t<T>.txt` specifies, for every prime $p < t$, an
-exponent $E_p \ge 1$ and residue $0 \le R_p < p^{E_p}$ satisfying the **strict non-leakage
-condition**:
-$$(R_p + j) \not\equiv 0 \pmod{p^{E_p}} \qquad \forall\, j \in \{1, \dots, t\}.$$
-Because the moduli $\{p^{E_p}\}_{p < t}$ are pairwise coprime, the Chinese Remainder Theorem
-guarantees infinitely many positive integers $n$ satisfying $n \equiv R_p \pmod{p^{E_p}}$ for
-every $p < t$, and strict non-leakage guarantees $v_p(n + j) = v_p(R_p + j) < E_p$ for every
-$1 \le j \le t$ and every $p < t$. Hence $s_t(n + j) = \prod_{p < t} p^{v_p(R_p + j)}$ is
-100% unconditionally fixed by the certificate.
+For each prime $p<t$, a file in [results](results/) provides an exponent
+$E_p$ and residue $R_p$ modulo $p^{E_p}$. Every $R_p+j$ for $1\le j\le t$
+is nonzero modulo $p^{E_p}$. CRT gives infinitely many positive starts
+$n$ with these residues. The nonzero condition ensures that
+$v_p(n+j)=v_p(R_p+j)<E_p$, fixing all the labels exactly.
 
-Every certificate is verified independently by three separate implementations:
+[opt_461.c](opt_461.c) generated the certificates.
+[verify_461_b.c](verify_461_b.c) counts sorted factorizations.
+[verify.py](verify.py) checks the digests, prime coverage, valuations and
+counts of all <!-- const:N_CERTS -->6<!-- /const --> certificates with
+arbitrary-precision integers. It also reconstructs concrete starts for
+the <!-- const:CONCRETE_CRT_CHECKED -->3<!-- /const --> lengths up to 2000
+and checks every label by direct division.
 
-1. **Generator / Implementation A (`opt_461.c`):** exact trash-can reduction (locking all
-   primes $p > t/2$ onto the single index $j_0 = \lfloor t/2 \rfloor + 1$) + multi-start
-   tombstone-free incremental Simulated Annealing + coordinate descent over $p \le t/2$.
-2. **Independent Exact Verifier / Implementation B (`verify_461_b.c`):** ZERO hashing — checks
-   prime completeness, strict CRT non-leakage using 128-bit arithmetic, constructs exact
-   canonical prime-power factorization lists `[(p, v_p)]` for all $1 \le j \le t$, sorts them
-   lexicographically via `qsort`, and counts exact distinct $t$-smooth parts.
-3. **Pure-Python `verify.py` (< 5 s, stdlib only):** verifies all `<!-- const:N_CERTS -->6<!-- /const -->`
-   certificates' SHA-256 digests, prime completeness, strict CRT non-leakage, exact
-   arbitrary-precision Python `int` values $s_t(n + j)$, **reconstructs the explicit concrete
-   CRT integer $n_0 > 0$ for all `<!-- const:CONCRETE_CRT_CHECKED -->3<!-- /const -->` certificates
-   with $t \le 2{,}000$** ($t = 500, 1000, 2000$) and checks $s_t(n_0 + j)$ directly on $n_0 + j$,
-   and runs a 6-case planted-fault `--self-test`.
+## How to verify
 
-## Verify
-
-Python 3.9+ standard library only (< 5 s):
+On Linux with Bash, Python 3.9 or later, Git, GNU coreutils and
+[elan](https://github.com/leanprover/elan), run from the repository root
 
 ```sh
-./verify.sh                     # full verification + 6-case planted-fault self-test
-python3 verify.py               # digests, non-leakage, exact big-int s_t, concrete CRT for t<=2000
-python3 verify.py --self-test   # 6 planted faults rejected (exit 10 + VIOLATION:), control CONTROL_OK
+sha256sum -c SHA256SUMS && ./verify.sh && ./verify_gate0.sh && ./verify_lean.sh
 ```
 
-## Prior work and credits
+The two computational checks need only Python and standard shell tools.
+The first Lean run downloads Lean and Mathlib v4.34.1. It builds and
+replays all four modules and checks [15 named results](lean/erdos461/theorems.txt)
+for dependencies on precisely `propext`, `Classical.choice` and `Quot.sound`.
+The [workflow](.github/workflows/verify.yml) also cross-checks each original
+count in C. The Lean definitions were compared with the upstream text.
+There is no kernel-checked bridge to the upstream statement.
 
-* David Balsa (`davidbp87-droid/erdos-461-constant-0408`, 2026-12-24): explicit CRT certificates
-  $f(n, 500) = 212$, $f(n, 1000) = 420$, $f(n, 2000) = 816$ ($c \le 0.408$).
-* `backlands420` (erdosproblemaday.com `5vsybf`, 2026-12-24): exact minima $\min_n f(n, t)$
-  for $t = 14, 15, 16, 17$.
-* erdosproblemaday.com working report `/report/461` (July 2026): $f(n, 500) = 218$ ($c \le 0.436$)
-  and exact minima for $t \le 13$.
-* Palomar `PALOMAR-2026-12-08-000022` (`egeoztass/erdos-461-lean`): uniform lower bounds in Lean 4.
+## Prior work · checked 30 December 2026
 
-## Licence
+* [Erdős Ledger](https://erdosledger.com/api/problems/461),
+  [Erdős Problems AI](https://erdosproblems.ai/problems/461),
+  [Erdős Problem a Day](https://erdosproblemaday.com/problem/461) and
+  [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/461.lean)
+  list the question as open. The [working report](https://erdosproblemaday.com/report/461)
+  gives $f(n,500)=218$ and exact least counts through length 13.
+  [backlands420](https://erdosproblemaday.com/submission/5vsybf) extends
+  that table through length 17.
+* [Ege Öztaş](https://data.palomar-registry.org/entries/PALOMAR-2026-12-08-000022-v1.json)
+  formalized the square-root bound and the eventual uniform
+  $t^{1-\varepsilon}$ bound for each $\varepsilon>0$.
+  [Levit’s preprint](https://zenodo.org/records/25684014) reports a lower
+  bound with logarithmic losses and an asymptotic upper construction below
+  $1-\log 2$. That reported upper bound is stronger than the finite ratio
+  here. We have not independently verified the preprint.
+* [mysticflounder/erdos-461-gap](https://github.com/mysticflounder/erdos-461-gap)
+  derives necessary conditions for failure. The [manuscript](https://zenodo.org/records/25698271)
+  selects quotient windows where the logarithmic gap is small compared
+  with $\log M$ but large compared with $(\log\log M)^2$ in probability.
+  Its Lean arguments require profile, discarded-mass and weighted-quotient
+  hypotheses. The [divisor-marginals note](https://github.com/mysticflounder/erdos-461-gap/blob/637faf02ccc1d896b82dbb169c881fbb3e9d74b6/notes/divisor-marginals.md)
+  already gives the tail equivalence with a weak threshold and a fractional
+  obstruction. The strict threshold here follows by adjusting the constant.
+  We claim no priority for this reformulation.
+* [RexHannes’ 461B development](https://github.com/RexHannes/Erdos-461B-Lean)
+  leaves an additional hypothesis in its route to a uniform bound.
 
-MIT (see `LICENCE`).
+## Authorship and licensing
+
+AI tools assisted with formalization, computational checks and packaging.
+The verification steps above are reproducible checks. No independent human
+peer review is claimed.
+
+The [original MIT licence](LICENCE) covers the v0.1.0 material. The
+[MIT licence for additions](LICENSE) covers the new material outside
+`lean/erdos461/`. The Lean project uses [Apache 2.0](lean/erdos461/LICENSE)
+with [upstream attribution](lean/erdos461/NOTICE).

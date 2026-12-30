@@ -1,0 +1,42 @@
+name: Verify certificates and Lean proofs
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check release files
+        run: sha256sum --strict -c SHA256SUMS
+      - name: Replay the CRT certificates and planted faults
+        run: ./verify.sh
+      - name: Cross-check the six CRT counts in C
+        run: |
+          cc -O2 verify_461_b.c -o "$RUNNER_TEMP/check461"
+          python3 - "$RUNNER_TEMP/check461" <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          for row in json.loads(Path("results.json").read_text())["certificates"]:
+              args = [sys.argv[1], str(row["t"]), "results/" + row["file"]]
+              result = subprocess.check_output(args, text=True)
+              print(result, end="")
+              if f"f={row['f_b']}" not in result.split():
+                  raise SystemExit("C count mismatch")
+          PY
+      - name: Replay the finite interval checks and verify the receipt
+        run: ./verify_gate0.sh
+      - name: Install elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+      - name: Build, replay and audit Lean
+        run: ./verify_lean.sh
+      - name: Check that the release files are unchanged
+        run: git diff --exit-code

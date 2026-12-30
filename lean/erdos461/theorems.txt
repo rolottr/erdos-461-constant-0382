@@ -1,0 +1,15 @@
+Erdos461.linear_iff_tail
+Erdos461.high_le
+Erdos461.support_le
+Erdos461.label_spacing
+Erdos461.support_le_radicals
+Erdos461.linear_iff_radicals
+Erdos461.realize_patterns
+Erdos461.patterns_card
+Erdos461.linear_iff_patterns
+Erdos461.divisor_retained
+Erdos461.unique_band_divisor
+Erdos461.band_bound
+Erdos461.progression_in_heavy
+Erdos461.distance_bound
+Erdos461.linear_of_few_distances

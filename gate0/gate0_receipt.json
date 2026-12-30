@@ -1,0 +1,15 @@
+{
+  "execution_host": "local",
+  "exit_code": 0,
+  "mem_limit": "2G",
+  "script": "verify.py",
+  "script_sha256": "3a0d82203bf5b472955131ab9e89109f69be1887042441fdf48ddbff1ef977f8",
+  "status": "pass",
+  "stdout_bytes": 1506,
+  "stdout_sha256": "5c9455934086673b1adfa3839af7fc6caf5f55a37d93f91f6888a314a89b7cf6",
+  "stdout_tail": "====================================================================\nERD\u0150S #461 \u2014 EXACT GATE-0 INDEPENDENT REPLAY\n====================================================================\n[BASE_CENT t=500]  P(1/2)=1/500 (0.00200) f=251/500 (0.50200) R=154/500 (0.30800)\n[BASE_CENT t=2000] P(1/2)=1/2000 (0.00050) f=1001/2000 (0.50050) R=609/2000 (0.30450)\n[CONCRETE CRT t=500] n_digits=630 f=248/500 (0.49600) P(1/4)=134/500 (0.26800) P(1/10)=230/500 (0.46000)\n[REPLAY t=2000 P(1/4)]  f=958/2000 (0.47900) |H|=470/2000 (0.23500) P(1/4)=565/2000 (0.28250) P(1/10)=829/2000 (0.41450)\n[REPLAY t=16000 SIG P(1/4)]  f=6842/16000 (0.42762) |H|=3625/16000 (0.22656) P(1/4)=4423/16000 (0.27644) P(1/10)=5631/16000 (0.35194)\n[REPLAY t=16000 SIG P(1/10)] f=6642/16000 (0.41513) |H|=4003/16000 (0.25019) P(1/4)=4664/16000 (0.29150) P(1/10)=5351/16000 (0.33444)\n[REPLAY R_min t=500]   R=163/500 (0.32600) rad>=t=98 rad>t/4=118\n[REPLAY R_min t=16000] R=5242/16000 (0.32762) rad>=t=3345 rad>t/4=3957\n[DZ+CASCADE t=2000 z=10]   light_overlaps=0 cascade_mismatches=0 |H+IL|/T=567/2000 (0.2835) IH/UH=2.47 B2_surv=0.3705\n[DZ+CASCADE t=16000 z=10]  light_overlaps=0 cascade_mismatches=0 |H+IL|/T=2073/8000 (0.2591) IH/UH=2.67 B2_surv=0.2848\n[DZ+CASCADE t=16000 z=30]  light_overlaps=0 cascade_mismatches=0 |H+IL|/T=4581/16000 (0.2863) IH/UH=2.43 B2_surv=0.3696\n[LARGE SIEVE t=500]  |B|=110 LHS=11402 <= RHS=108130 (ratio=0.10545)\n[LARGE SIEVE t=2000] |B|=470 LHS=240584 <= RHS=1849450 (ratio=0.13008)\nALL EXACT CHECKS PASSED.\n",
+  "stdout_truncated": false,
+  "timed_out": false,
+  "timeout_seconds": 10.0,
+  "wall_seconds": 1.122
+}
